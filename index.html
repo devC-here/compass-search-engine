@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>COMPASS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <div class="ambient"></div>
+
+  <!-- ═══════════ SIDEBAR ═══════════ -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-inner">
+
+      <div class="brand">
+        <div class="brand-mark">🧭</div>
+        <div class="brand-name">COMPASS</div>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-item active" data-action="home">
+          <span class="nav-ic">⌂</span><span class="nav-lbl">Home</span>
+        </button>
+        <button class="nav-item" data-action="newtab">
+          <span class="nav-ic">＋</span><span class="nav-lbl">New Tab</span>
+        </button>
+      </div>
+
+      <div class="nav-sep"></div>
+
+      <div class="nav-group">
+        <button class="nav-item" data-action="history">
+          <span class="nav-ic">◷</span><span class="nav-lbl">History</span>
+        </button>
+        <button class="nav-item" data-action="bookmarks">
+          <span class="nav-ic">✦</span><span class="nav-lbl">Bookmarks</span>
+        </button>
+        <button class="nav-item" data-action="downloads">
+          <span class="nav-ic">↓</span><span class="nav-lbl">Downloads</span>
+        </button>
+      </div>
+
+      <div class="nav-sep"></div>
+
+      <div class="nav-group">
+        <button class="nav-item" data-action="chat">
+          <span class="nav-ic">◈</span><span class="nav-lbl">Compass Chat</span>
+        </button>
+        <button class="nav-item" data-action="tools">
+          <span class="nav-ic">⬡</span><span class="nav-lbl">Tools</span>
+        </button>
+      </div>
+
+      <div class="nav-spacer"></div>
+
+      <div class="nav-sep"></div>
+
+      <div class="nav-group">
+        <button class="nav-item" data-action="settings">
+          <span class="nav-ic">⚙</span><span class="nav-lbl">Settings</span>
+        </button>
+        <button class="nav-item" data-action="exit">
+          <span class="nav-ic">⏻</span><span class="nav-lbl">Exit</span>
+        </button>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- ═══════════ APP SHELL ═══════════ -->
+  <div class="app-shell">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+
+      <!-- Loading bar -->
+      <div class="load-bar"><div id="loadBar" class="load-bar-inner"></div></div>
+
+      <!-- Nav controls -->
+      <div class="ctrl-grp">
+        <button id="menuToggle" class="tb-btn" title="Menu">☰</button>
+        <div class="tb-sep"></div>
+        <button id="backBtn" class="tb-btn" title="Back" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button id="fwdBtn" class="tb-btn" title="Forward" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button id="reloadBtn" class="tb-btn" title="Reload">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+        <button id="homeBtn" class="tb-btn" title="Home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </button>
+      </div>
+
+      <div class="tb-sep"></div>
+
+      <!-- Tab bar -->
+      <div class="tabbar-wrap">
+        <div id="tabBar" class="tabbar"></div>
+        <button id="newTabBtn" class="new-tab-btn" title="New Tab">＋</button>
+      </div>
+
+      <div class="tb-sep"></div>
+
+      <!-- Address bar -->
+      <div class="addr-wrap">
+        <span class="addr-lock">🔒</span>
+        <input id="addrInput" class="addr-input" placeholder="Search or enter URL…" autocomplete="off" spellcheck="false"/>
+        <button id="goBtn" class="addr-go">Go</button>
+      </div>
+
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+      <!-- HOME VIEW -->
+      <section id="homeView" class="home-view vis">
+        <div class="hw-mark">COMPASS</div>
+        <p class="hw-eyebrow">Navigation Reimagined</p>
+        <h1 class="hw-title">Good to see you,<br><em>Explorer</em></h1>
+
+        <div class="hw-search-wrap">
+          <div class="hw-search-inner">
+            <input id="hwSearch" class="hw-search-input" placeholder="Search the web or ask COMPASS…"/>
+            <button id="hwSearchBtn" class="hw-search-btn">Search</button>
+          </div>
+        </div>
+
+        <div class="hw-shortcuts">
+          <button class="hw-shortcut" data-url="https://google.com">
+            <span class="hw-shortcut-ic">🔍</span>Google
+          </button>
+          <button class="hw-shortcut" data-url="https://github.com">
+            <span class="hw-shortcut-ic">⌥</span>GitHub
+          </button>
+          <button class="hw-shortcut" data-url="https://youtube.com">
+            <span class="hw-shortcut-ic">▶</span>YouTube
+          </button>
+          <button class="hw-shortcut" data-url="https://reddit.com">
+            <span class="hw-shortcut-ic">◈</span>Reddit
+          </button>
+          <button class="hw-shortcut" data-url="https://news.ycombinator.com">
+            <span class="hw-shortcut-ic">◑</span>Hacker News
+          </button>
+        </div>
+
+        <p class="hw-tagline">Find Your True North</p>
+      </section>
+
+      <!-- TABS CONTAINER -->
+      <section id="tabsContainer" class="tabs-container"></section>
+
+      <!-- ── PANELS ── -->
+
+      <!-- History -->
+      <section id="panelHistory" class="panel-view">
+        <div class="panel-hd">
+          <div class="panel-hd-ic">◷</div>
+          <div class="panel-hd-info">
+            <div class="panel-hd-title">History</div>
+            <div class="panel-hd-sub">Your recent browsing activity</div>
+          </div>
+        </div>
+        <div class="panel-body" id="historyBody">
+          <div class="panel-empty">
+            <div class="panel-empty-ic">◷</div>
+            <div class="panel-empty-txt">No history yet</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bookmarks -->
+      <section id="panelBookmarks" class="panel-view">
+        <div class="panel-hd">
+          <div class="panel-hd-ic">✦</div>
+          <div class="panel-hd-info">
+            <div class="panel-hd-title">Bookmarks</div>
+            <div class="panel-hd-sub">Saved pages</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="panel-empty">
+            <div class="panel-empty-ic">✦</div>
+            <div class="panel-empty-txt">No bookmarks saved</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Downloads -->
+      <section id="panelDownloads" class="panel-view">
+        <div class="panel-hd">
+          <div class="panel-hd-ic">↓</div>
+          <div class="panel-hd-info">
+            <div class="panel-hd-title">Downloads</div>
+            <div class="panel-hd-sub">Files you've downloaded</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="panel-empty">
+            <div class="panel-empty-ic">↓</div>
+            <div class="panel-empty-txt">No downloads</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chat -->
+      <section id="panelChat" class="panel-view">
+        <div class="panel-hd">
+          <div class="panel-hd-ic">◈</div>
+          <div class="panel-hd-info">
+            <div class="panel-hd-title">Compass Chat</div>
+            <div class="panel-hd-sub">AI-powered assistant</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="panel-empty">
+            <div class="panel-empty-ic">◈</div>
+            <div class="panel-empty-txt">Connect a backend to enable Chat</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tools -->
+      <section id="panelTools" class="panel-view">
+        <div class="panel-hd">
+          <div class="panel-hd-ic">⬡</div>
+          <div class="panel-hd-info">
+            <div class="panel-hd-title">Tools</div>
+            <div class="panel-hd-sub">Extensions and utilities</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="panel-empty">
+            <div class="panel-empty-ic">⬡</div>
+            <div class="panel-empty-txt">No tools installed</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="panelSettings" class="panel-view">
+        <div class="panel-hd">
+          <div class="panel-hd-ic">⚙</div>
+          <div class="panel-hd-info">
+            <div class="panel-hd-title">Settings</div>
+            <div class="panel-hd-sub">Preferences and configuration</div>
+          </div>
+        </div>
+        <div class="panel-body">
+
+          <div class="s-group">
+            <div class="s-group-label">Appearance</div>
+            <div class="s-row">
+              <div class="s-row-info">
+                <div class="s-row-label">Dark Mode</div>
+                <div class="s-row-desc">Use the dark obsidian theme</div>
+              </div>
+              <label class="tog"><input type="checkbox" checked/><span class="tog-sl"></span></label>
+            </div>
+            <div class="s-row">
+              <div class="s-row-info">
+                <div class="s-row-label">Ambient Glow</div>
+                <div class="s-row-desc">Show background lighting effects</div>
+              </div>
+              <label class="tog"><input type="checkbox" checked id="toggleAmbient"/><span class="tog-sl"></span></label>
+            </div>
+            <div class="s-row">
+              <div class="s-row-info">
+                <div class="s-row-label">Sidebar Labels</div>
+                <div class="s-row-desc">Show labels when sidebar is collapsed</div>
+              </div>
+              <label class="tog"><input type="checkbox"/><span class="tog-sl"></span></label>
+            </div>
+          </div>
+
+          <div class="s-group">
+            <div class="s-group-label">Privacy</div>
+            <div class="s-row">
+              <div class="s-row-info">
+                <div class="s-row-label">Save History</div>
+                <div class="s-row-desc">Remember pages you've visited</div>
+              </div>
+              <label class="tog"><input type="checkbox" checked id="saveHistoryToggle"/><span class="tog-sl"></span></label>
+            </div>
+            <div class="s-row">
+              <div class="s-row-info">
+                <div class="s-row-label">Restore Tabs on Start</div>
+                <div class="s-row-desc">Resume previous session automatically</div>
+              </div>
+              <label class="tog"><input type="checkbox" checked/><span class="tog-sl"></span></label>
+            </div>
+          </div>
+
+          <div class="s-group">
+            <div class="s-group-label">Search</div>
+            <div class="s-row">
+              <div class="s-row-info">
+                <div class="s-row-label">Default Engine</div>
+                <div class="s-row-desc">Used for address bar searches</div>
+              </div>
+              <select style="background:var(--bg-float);border:1px solid var(--border);color:var(--text-primary);padding:6px 10px;border-radius:6px;font-size:12.5px;outline:none;">
+                <option>DuckDuckGo</option>
+                <option>Google</option>
+                <option>Bing</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- STATUS BAR -->
+    <footer class="statusbar">
+      <div class="stat-item"><div class="stat-dot"></div><span id="statText">Ready</span></div>
+      <div class="stat-spacer"></div>
+      <div class="stat-item" id="statTabCount">0 tabs</div>
+      <div class="stat-item" id="statClock"></div>
+    </footer>
+
+  </div><!-- /app-shell -->
+
+</body>
+</html>

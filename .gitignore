@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# User session data & logs
+user_profile/
+*.log
+compass_search_history.json
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# System and IDEs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
